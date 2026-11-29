@@ -1,0 +1,16 @@
+name: incp1-corridors
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - prodigal=2.6.3
+  - mmseqs2
+  - mafft
+  - trimal
+  - iqtree=3.1.4
+  - biopython
+  - pandas
+  - numpy
+  - scipy
+  - statsmodels
+  - networkx
+  - matplotlib-base

@@ -1,0 +1,9 @@
+work/
+data/raw/
+data/plasmid_og_matrix.tsv
+__pycache__/
+*.pyc
+data/incp1_meta_raw.tsv
+data/incp1_meta.tsv
+data/incp1_accessions.txt
+data/backbone_ogs.txt

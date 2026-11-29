@@ -1,0 +1,12 @@
+7b6970e8e3873fdded8fdd850acc6e2d  data/raw/plsdb/README.md
+385e214517608266df15025eb8e13608  data/raw/plsdb/amr.tsv
+d2390b995e186c5417fafbf07699d5b4  data/raw/plsdb/biosample.csv
+0e43d4b1e15f350444802d8457d7d347  data/raw/plsdb/ecopaths.csv
+b38597fbcf9c00ec76f40c55c2211ba7  data/raw/plsdb/nuccore.csv
+f8973a354eaa6993d51106a0cce6a94d  data/raw/plsdb/plasmidfinder.csv
+a7bbc97f5067332c1463e6dacd586fc3  data/raw/plsdb/plsdb_mashdb_sim.tsv
+862b3bf17afdf8feca708aaae7a4be08  data/raw/plsdb/taxonomy.csv
+5fe504b0d2d8e83274c0c11db99c534f  data/raw/plsdb/typing.csv
+3446d50f02a96b358acf3b644914efdf  data/raw/ncbi/incp1_plasmids.fna
+58ad2bf1cdea89a659f64c6ed5729690  data/raw/ncbi/gb_context_all.tsv
+f8dd0de6747e84f83decc1214df7aaee  data/raw/ncbi/biosample_attrs.tsv
