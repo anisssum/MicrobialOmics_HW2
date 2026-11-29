@@ -6,4 +6,5 @@ __pycache__/
 data/incp1_meta_raw.tsv
 data/incp1_meta.tsv
 data/incp1_accessions.txt
+work_*.log
 data/backbone_ogs.txt
