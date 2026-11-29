@@ -79,9 +79,19 @@ PLSDB metadata + 681 IncP-1-type plasmid sequences
 
 ![Fig. 1](results/figures/Fig1_dataset_phylogeny.png)
 
-**Fig. 1.** The dataset. (A) ML backbone phylogeny of 162 IncP-1 plasmids; the ring gives the
-compartment. (B, C) Compartment and host-genus composition. (D) Host genus by compartment: the
-same genera occur in several compartments, and single compartments hold several genera.
+**Fig. 1.** The dataset. (A) Maximum-likelihood backbone phylogeny of 162 IncP-1 plasmids, built
+from 31 concatenated core backbone genes (25,197 nt, GTR+F+G4); dots mark nodes with SH-aLRT ≥ 95
+and the strip on the right gives the compartment. (B, C) Compartment and host-genus composition.
+(D) Host genus by compartment: the same genera occur in several compartments, and single
+compartments hold several genera.
+
+![Fig. 1b](results/figures/Fig1b_genotype_tree.png)
+
+**Fig. 1b.** The same tree collapsed to one tip per backbone genotype (plasmids whose backbones
+differ by ≤ 0.005 substitutions per site), so that the clusters of near-identical plasmids are
+legible. (A) Genotype phylogeny. (B) How many plasmids each genotype contains and which
+compartments they come from; grey is "no compartment assigned". The seven bars with two or more
+colours are the corridors analysed below.
 
 ### 1. Compartments are not randomly placed on the backbone phylogeny
 
