@@ -85,7 +85,7 @@ ax.text(0, len(terms) + 0.5,
         f"{len(terms)} plasmids, ML on 31 concatenated core backbone genes\n"
         f"(25,197 nt, GTR+F+G4); dots: SH-aLRT ≥ 95", fontsize=6, color=INK2, va="top")
 ax.legend(handles=[Patch(fc=COL[e], ec="none", label=LAB[e]) for e in TARGET],
-          fontsize=6.2, loc="lower right", bbox_to_anchor=(1.18, 0.0), handlelength=0.9)
+          fontsize=6.2, loc="lower right", bbox_to_anchor=(1.02, 0.02), handlelength=0.9)
 
 ax = fig.add_axes([0.50, 0.60, 0.22, 0.33])
 v = sub.compartment.value_counts().reindex(TARGET).fillna(0)
