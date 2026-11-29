@@ -1,0 +1,11 @@
+{
+ "n_tips": 162,
+ "n_classified": 111,
+ "geno_cut": 0.005,
+ "lin_cut": 0.05,
+ "n_genotypes": 43,
+ "n_lineages": 18,
+ "n_shared_genotypes": 7,
+ "n_close_pairs": 460,
+ "n_cross_pairs": 325
+}

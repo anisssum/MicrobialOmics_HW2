@@ -1,0 +1,8 @@
+genotype	n_plasmids	compartments	n_compartments	host_genera	n_host_genera	countries	years	mean_amr	examples
+G022	27	agricultural,freshwater,human,wastewater	4	Achromobacter,Acidovorax,Agrobacterium,Burkholderia,Citrobacter,Dickeya,Enterobacter,Morganella,Pseudomonas	9	Argentina,Australia,Canada,China	1985,1992,2006,2008,2014,2015,2016,2018,2019,2020,2021	3.5	NZ_OQ821187.1,NZ_OQ821186.1,NZ_CP072561.1,NZ_CP021650.1
+G024	16	agricultural,freshwater,human,wastewater	4	Bordetella,Comamonas,Cupriavidus,Diaphorobacter,Mycobacteroides,Variovorax	6	Brazil,China,Japan,Norway	2007,2015,2018	4.8	NZ_CP065408.1,LC623927.1,JX469834.1,JN106169.1
+G008	17	agricultural,freshwater,wastewater	3	Thauera	1	Croatia,Germany,Japan,Portugal	1986,2016	6.6	LC623922.1,MN366360.1,MN366356.1,KC964606.1
+G034	4	agricultural,freshwater,human	3	Achromobacter,Cupriavidus	2	France,Germany,Japan,Norway	1985	0.8	NZ_CP017760.1,NZ_CP053984.1,NZ_CP062809.1,JN106171.1
+G009	6	agricultural,wastewater	2	Ralstonia	1	Croatia,Norway,USA	2016	3.0	NC_019318.1,LC746222.1,JX469827.1,JN106170.1
+G007	5	agricultural,wastewater	2		0	Germany,United Kingdom		9.6	JX469833.1,JX469830.1,CP002153.1,CP002152.1
+G032	2	human,wastewater	2	Pseudomonas	1	Argentina,Germany		9.0	NZ_MW300275.1,JX469826.1

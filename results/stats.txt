@@ -1,0 +1,116 @@
+# IncP-1 backbone tree: 162 tips, 111 with an assigned compartment
+compartment
+agricultural    44
+unassigned      39
+wastewater      31
+human           18
+freshwater      18
+lab             10
+other_host       2
+
+backbone genotypes (<= 0.005 subst./site): 43 (18 lineages at 0.05)
+
+bacterial host genera (top 10):
+TAXONOMY_genus
+Xanthomonas       8
+Pseudomonas       8
+Delftia           3
+Cupriavidus       3
+Bordetella        3
+Burkholderia      3
+Achromobacter     3
+Enterobacter      3
+Citrobacter       2
+Diaphorobacter    1
+
+plasmid length (kb): count    111.0; mean      61.4; std       19.4; min       38.6; 25%       51.4; 50%       57.6; 75%       66.7; max      197.3
+
+## T2 corridors: compartment pairs sharing a backbone genotype / lineage
+
+[genotype]
+       env_a        env_b  shared  null_mean  null_sd       z      p   q  cond_null_mean  cond_z  cond_p  cond_q
+  wastewater agricultural       5     6.6716   1.1837 -1.4122 0.9720 1.0          4.4713  0.5173  0.4845     1.0
+agricultural   freshwater       4     5.4268   1.1493 -1.2415 0.9645 1.0          3.6349  0.3749  0.5360     1.0
+  wastewater   freshwater       3     4.9594   1.1100 -1.7652 0.9968 1.0          3.2707 -0.3025  0.8002     1.0
+  wastewater        human       3     4.9662   1.1004 -1.7867 0.9956 1.0          3.2692 -0.3030  0.8023     1.0
+agricultural        human       3     5.4418   1.1588 -2.1071 0.9983 1.0          3.6316 -0.6461  0.8857     1.0
+  freshwater        human       3     4.2297   1.0288 -1.1953 0.9743 1.0          2.7223  0.3681  0.5582     1.0
+
+[lineage]
+       env_a        env_b  shared  null_mean  null_sd       z      p   q  cond_null_mean  cond_z  cond_p  cond_q
+  wastewater agricultural       5     6.2192   1.1441 -1.0656 0.9404 1.0          3.4090  1.9734  0.0848  0.5088
+  wastewater   freshwater       3     4.5330   1.1271 -1.3601 0.9757 1.0          2.7008  0.4395  0.5797  1.0000
+agricultural   freshwater       3     4.9714   1.1344 -1.7378 0.9921 1.0          2.9220  0.1047  0.6991  1.0000
+  wastewater        human       2     4.5141   1.0958 -2.2943 0.9996 1.0          2.6811 -1.0119  1.0000  1.0000
+agricultural        human       2     4.9616   1.1343 -2.6109 1.0000 1.0          2.8984 -1.2128  1.0000  1.0000
+  freshwater        human       2     3.7587   1.0476 -1.6788 0.9954 1.0          2.3887 -0.6946  1.0000  1.0000
+
+(the corridor network at the genotype level has 6 of 6 possible edges; betweenness is 0 for every compartment because the network is complete, so compartments are ranked by corridor strength instead)
+
+## T3 bridge score: shared groups each compartment takes part in
+   level  compartment  n_plasmids  shared_groups  null_mean  null_sd      z     p  partners  partners_genotype
+genotype   wastewater          31              6      7.745    1.223 -1.426 0.968         3                  3
+genotype agricultural          44              6      8.502    1.142 -2.191 0.997         3                  3
+genotype   freshwater          18              4      6.280    1.244 -1.833 0.992         3                  3
+genotype        human          18              4      6.307    1.232 -1.872 0.992         3                  3
+ lineage   wastewater          31              5      7.172    1.156 -1.879 0.990         3                  3
+ lineage agricultural          44              5      7.867    1.075 -2.666 1.000         3                  3
+ lineage   freshwater          18              3      5.740    1.224 -2.239 0.999         3                  3
+ lineage        human          18              2      5.719    1.199 -3.102 1.000         3                  3
+
+## T1 phylogenetic signal of compartment (Fitch parsimony; lower = more clustered)
+observed 42 changes, permuted 56.4 +- 2.6, p = 0.0010
+
+## Backbone genotypes found in more than one compartment: 7
+genotype  n_plasmids                             compartments  n_host_genera                        countries                                                  years
+    G022          27 agricultural,freshwater,human,wastewater              9 Argentina,Australia,Canada,China 1985,1992,2006,2008,2014,2015,2016,2018,2019,2020,2021
+    G024          16 agricultural,freshwater,human,wastewater              6        Brazil,China,Japan,Norway                                         2007,2015,2018
+    G008          17       agricultural,freshwater,wastewater              1   Croatia,Germany,Japan,Portugal                                              1986,2016
+    G034           4            agricultural,freshwater,human              2      France,Germany,Japan,Norway                                                   1985
+    G009           6                  agricultural,wastewater              1               Croatia,Norway,USA                                                   2016
+    G007           5                  agricultural,wastewater              0           Germany,United Kingdom                                                       
+    G032           2                         human,wastewater              1                Argentina,Germany                                                       
+
+## T4 near-identical backbone pairs from different BioSamples: 460 (325 cross-compartment)
+                      cross_compartment  within_compartment
+different host genus                314                 125
+same host genus                      11                  10
+Fisher exact OR = 2.28, p = 0.08317; 97% of cross-compartment pairs sit in a different host genus vs 93% within a compartment
+
+## T5 direction in time (66 dated cross-compartment pairs)
+later         agricultural  human  wastewater
+earlier                                      
+agricultural             0     18           9
+human                   12      0           3
+wastewater               8     16           0
+
+Note: compartments differ in when they were sampled, so the raw counts below are compared with a permutation null that keeps each plasmid's year and shuffles only the compartment labels.
+  wastewater: earlier in 24 pairs, later in 12 (binomial p = 0.0652; permutation p = 0.077)
+  agricultural: earlier in 27 pairs, later in 20 (binomial p = 0.382; permutation p = 0.049)
+  human: earlier in 15 pairs, later in 34 (binomial p = 0.0094; permutation p = 0.208)
+
+median collection year per compartment: {'agricultural': 2006, 'freshwater': 2009, 'human': 2019, 'wastewater': 2016}
+
+## AMR cargo (distinct AMR genes per plasmid)
+              count  mean  median   max
+compartment                            
+agricultural     44  3.11     3.0  13.0
+freshwater       18  3.94     3.5  12.0
+human            18  4.11     3.0  12.0
+wastewater       31  5.52     6.0  11.0
+Kruskal-Wallis H = 9.2, p = 0.0270
+plasmids in multi-compartment genotypes: median 5 AMR genes vs 0 elsewhere, MWU p = 0.00203
+
+## Sensitivity of the corridor ranking to the clustering thresholds
+cut                      0.001  0.002  0.005  0.010  0.020  0.050  0.100
+pair                                                                    
+agricultural-freshwater    5.0    5.0    4.0    4.0    3.0    3.0    3.0
+agricultural-human         4.0    4.0    3.0    4.0    3.0    2.0    2.0
+bridge:agricultural        7.0    7.0    6.0    8.0    7.0    5.0    5.0
+bridge:freshwater          5.0    5.0    4.0    4.0    3.0    3.0    3.0
+bridge:human               5.0    5.0    4.0    5.0    4.0    2.0    2.0
+bridge:wastewater          7.0    7.0    6.0    7.0    7.0    5.0    5.0
+freshwater-human           4.0    4.0    3.0    3.0    2.0    2.0    2.0
+wastewater-agricultural    6.0    6.0    5.0    6.0    6.0    5.0    5.0
+wastewater-freshwater      4.0    4.0    3.0    3.0    2.0    3.0    3.0
+wastewater-human           4.0    4.0    3.0    3.0    3.0    2.0    2.0
