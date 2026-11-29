@@ -47,6 +47,18 @@ main limitation of the study and is treated as such throughout.
 | NCBI nuccore | the 681 plasmid sequences, and the GenBank source qualifiers (`isolation_source`, `host`, `collection_date`, `geo_loc_name`) |
 | NCBI biosample / taxonomy | BioSample attributes and the taxonomy division of each inferred eukaryotic host |
 
+**How the dataset narrows.** Four numbers appear below and they are four nested sets:
+
+| step | plasmids | why |
+|---|---|---|
+| IncP replicon in PLSDB | **681** | MOB-suite `IncP` or PlasmidFinder `IncP1`; this label is broader than IncP-1 |
+| carry ≥ 50 % of the R751 backbone | **167** | the actual IncP-1 study set |
+| tips of the backbone tree | **162** | 5 more dropped: > 30 % gaps in the concatenated core-gene alignment |
+| with an ecological compartment | **111** | the rest are lab strains or records with no usable metadata |
+
+The 681 are used for gene calling and orthogroup clustering, the 167 define the element class,
+the tree and every test run on the 162, and the corridor statistics on the 111.
+
 **Element class.** 681 plasmids with a MOB-suite `IncP` replicon or a PlasmidFinder `IncP1` hit.
 This label is broader than the IncP-1 group itself, so the study set is narrowed to the
 **167 plasmids that carry at least half of the orthogroups of the IncP-1β reference plasmid
@@ -69,6 +81,7 @@ PLSDB metadata + 681 IncP-1-type plasmid sequences
         → IncP-1 study set = ≥ 50 % of the R751 backbone orthogroups
   └─ 04 31 core backbone orthogroups (≥ 90 % prevalence, mostly single copy)
         → MAFFT → trimAl → codon-aware concatenation (25,197 nt)
+        → 5 plasmids dropped (> 30 % gaps) → 162 tips
         → IQ-TREE (GTR+F+G4, SH-aLRT 1000) → backbone tree, patristic distances
   └─ 05 genotypes (≤ 0.005 subst./site) and lineages (≤ 0.05); corridor and bridge tests
         against 9,999 label permutations and a conditional null; host jumps; timing; AMR
