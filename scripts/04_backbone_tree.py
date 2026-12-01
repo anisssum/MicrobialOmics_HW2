@@ -1,13 +1,4 @@
-"""Backbone core-gene phylogeny of the IncP-1 plasmids.
-
-Study set: plasmids carrying at least HALF of the orthogroups of the IncP-1beta reference
-plasmid R751 (NC_001735.4). This is the "IncP-1 backbone" criterion: the MOB-suite replicon
-label IncP and the PlasmidFinder IncP1 hit are both broader than the IncP-1 group itself.
-
-Core backbone OGs = single copy and present in >= MIN_PREV of the study set. Each is aligned
-with MAFFT, trimmed with trimAl (-gappyout), concatenated, and a maximum-likelihood tree is
-built with IQ-TREE (model chosen by ModelFinder, 1000 ultrafast bootstrap replicates).
-
+"""
 Output: work/backbone/{core_ogs.txt,concat.faa,partitions.txt,tree.*}
         data/backbone_tree.treefile, data/backbone_patristic.tsv
 """

@@ -1,13 +1,4 @@
-"""Gene calling, protein clustering, and the IncP-1 backbone core-gene set.
-
-1. Prodigal (-p meta) calls genes on all IncP-1 plasmid sequences with identical settings,
-   so presence/absence is not an artefact of how each record was annotated by its submitter.
-2. MMseqs2 easy-cluster (40% identity, 80% bidirectional coverage) groups the proteins into
-   orthogroups (OGs).
-3. The backbone is defined as the OGs that are single-copy and present in at least MIN_PREV
-   of the plasmids. These are the replication/transfer/stability genes shared by the whole
-   IncP-1 group, as opposed to the accessory cargo (transposons, AMR cassettes).
-
+"""
 Input : data/raw/ncbi/incp1_plasmids.fna
 Output: work/genes/{proteins.faa,cds.fna,genes.tsv}, work/og/orthogroups.tsv,
         data/backbone_ogs.txt, data/plasmid_og_matrix.tsv

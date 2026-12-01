@@ -1,13 +1,3 @@
-"""Download everything the pipeline needs (run once; needs internet).
-
-  1. PLSDB 2024_05_31_v2 metadata tables from figshare (article 27252609)
-  2. the plasmid sequences of data/accessions.txt from NCBI nuccore
-  3. the GenBank source qualifiers of those records (isolation_source, host, collection_date …)
-  4. the BioSample attributes of their samples
-
-Snapshot analysed in the project: PLSDB 2024_05_31_v2, NCBI retrieved 29 Nov 2026.
-NCBI asks for an e-mail address in the User-Agent; set NCBI_EMAIL before running.
-"""
 import json, os, time, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -98,4 +88,3 @@ if not bs.exists():
                   "geo_loc_name\tenv_broad_scale\tenv_local_scale\tenv_medium\tsample_type\n"
                   + "\n".join(rows) + "\n")
     print("biosample attributes:", len(rows))
-print("done")

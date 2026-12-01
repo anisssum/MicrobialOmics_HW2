@@ -1,19 +1,5 @@
-"""Which environments connect IncP-1 backbone lineages?
-
-Two nested levels are used, both cut from the patristic distances of the nucleotide backbone
-tree (31 concatenated core genes, 25,197 nt):
-
-  genotype  : plasmids whose backbones differ by <= GENO_CUT substitutions per site
-              (complete linkage). A genotype found in two compartments is direct evidence
-              that the same element occurs in both.
-  lineage   : average-linkage clusters at LIN_CUT. A lineage spans a deeper slice of the
-              backbone phylogeny, so it reports older connections.
-
-Because many records are replicates from a single study, every count is made over genotypes
-or lineages, never over raw plasmid pairs, and the close-pair analysis is restricted to pairs
-of plasmids from different BioSamples.
-
-Tests (permutation of compartment labels over the tips of the tree, seed 42):
+"""
+Tests:
   T1 phylogenetic signal of compartment on the tree (Fitch parsimony)
   T2 corridor strength: compartment pairs sharing a genotype / a lineage, vs permutation
   T3 bridge score: how many shared genotypes and lineages each compartment takes part in
@@ -50,8 +36,6 @@ def say(*a):
 def pstr(p):
     return "p < 1e-4" if p < 1e-4 else f"p = {p:.4f}"
 
-
-# ---------------------------------------------------------------- data
 pat = pd.read_csv("data/backbone_patristic.tsv", sep="\t", index_col=0)
 meta = pd.read_csv("data/incp1_meta.tsv", sep="\t", low_memory=False).set_index("NUCCORE_ACC")
 tips = [t for t in pat.index if t in meta.index]
@@ -84,7 +68,6 @@ code = {e: i for i, e in enumerate(TARGET)}
 
 
 def corridor_stats(lab, grp):
-    """compartment x compartment matrix of shared groups, and per-compartment bridge count"""
     m = np.zeros((4, 4))
     bridge = np.zeros(4)
     for g in np.unique(grp):
@@ -109,7 +92,6 @@ for lvl, grp in groups.items():
         nm[k], nb[k] = corridor_stats(rng.permutation(labels), grp)
     null_m[lvl], null_b[lvl] = nm, nb
 
-# ---------------------------------------------------------------- T2 corridors
 rows = []
 for lvl in groups:
     for i, j in itertools.combinations(range(4), 2):
@@ -121,10 +103,6 @@ for lvl in groups:
 corr = pd.DataFrame(rows)
 corr["q"] = corr.groupby("level").p.transform(lambda s: np.minimum(1, s * len(s)))
 
-# conditional null: compartment is clustered on the tree (T1), so a full label shuffle is the
-# wrong yardstick for ranking individual corridors. Here the number of multi-compartment groups
-# and the number of compartments in each are kept as observed, and only which compartments they
-# are is redrawn, weighted by how many plasmids each compartment contributes.
 w = np.array([(labels == e).sum() for e in TARGET], float); w /= w.sum()
 cond = []
 for lvl, grp in groups.items():
@@ -150,7 +128,6 @@ for lvl in groups:
     say(corr[corr.level == lvl].drop(columns="level").sort_values("shared", ascending=False)
         .round(4).to_string(index=False))
 
-# ---------------------------------------------------------------- T3 bridges
 rows = []
 for lvl in groups:
     for i, e in enumerate(TARGET):
@@ -174,10 +151,8 @@ br.to_csv(TAB / "bridge_scores.tsv", sep="\t", index=False)
 say("\n## T3 bridge score: shared groups each compartment takes part in")
 say(br.round(3).to_string(index=False))
 
-# ---------------------------------------------------------------- T1 signal
 tree = Phylo.read("data/backbone_tree.treefile", "newick")
 lab_of = sub.compartment.to_dict()
-
 
 def parsimony(lab_map):
     score = 0
@@ -199,7 +174,6 @@ def parsimony(lab_map):
     down(tree.root)
     return score
 
-
 obs_p = parsimony(lab_of)
 names = list(sub.index)
 null_p = np.array([parsimony(dict(zip(names, rng.permutation(sub.compartment.values))))
@@ -208,7 +182,6 @@ say("\n## T1 phylogenetic signal of compartment (Fitch parsimony; lower = more c
 say(f"observed {obs_p} changes, permuted {null_p.mean():.1f} +- {null_p.std():.1f}, "
     f"p = {(1 + (null_p <= obs_p).sum()) / 1000:.4f}")
 
-# ---------------------------------------------------------------- shared genotypes in detail
 rowsg = []
 for gname, d in sub.groupby("genotype"):
     envs = sorted(set(d.compartment))
@@ -227,7 +200,6 @@ say(f"\n## Backbone genotypes found in more than one compartment: {len(shared)}"
 say(shared[["genotype", "n_plasmids", "compartments", "n_host_genera", "countries", "years"]]
     .to_string(index=False))
 
-# ---------------------------------------------------------------- T4 host jumps
 pairs = []
 pos = {t: i for i, t in enumerate(tips)}
 for a, b in itertools.combinations(sub.index, 2):
@@ -258,7 +230,7 @@ if len(cross) and len(within):
         f"{cross.cross_genus.mean():.0%} of cross-compartment pairs sit in a different host genus "
         f"vs {within.cross_genus.mean():.0%} within a compartment")
 
-# ---------------------------------------------------------------- T5 direction
+# T5 direction
 dated = cross.dropna(subset=["year_a", "year_b"])
 dated = dated[dated.year_a != dated.year_b]
 say(f"\n## T5 direction in time ({len(dated)} dated cross-compartment pairs)")
@@ -295,9 +267,6 @@ if len(dated) >= 5:
     say("\nmedian collection year per compartment: " +
         sub.groupby("compartment").collection_year.median().dropna().astype(int).to_dict().__str__())
 
-# ---------------------------------------------------------------- AMR cargo
-say("\n## AMR cargo (distinct AMR genes per plasmid)")
-say(sub.groupby("compartment").n_amr.agg(["count", "mean", "median", "max"]).round(2).to_string())
 kw = stats.kruskal(*[sub.loc[sub.compartment == e, "n_amr"] for e in TARGET])
 say(f"Kruskal-Wallis H = {kw.statistic:.1f}, {pstr(kw.pvalue)}")
 in_shared = sub.genotype.isin(shared.genotype) if len(shared) else pd.Series(False, index=sub.index)
@@ -306,8 +275,6 @@ if in_shared.sum() >= 5:
     say(f"plasmids in multi-compartment genotypes: median {sub.loc[in_shared, 'n_amr'].median():.0f} "
         f"AMR genes vs {sub.loc[~in_shared, 'n_amr'].median():.0f} elsewhere, MWU p = {u.pvalue:.3g}")
 
-# ---------------------------------------------------------------- sensitivity
-say("\n## Sensitivity of the corridor ranking to the clustering thresholds")
 sens = []
 for cut, how, lvl in [(0.001, "complete", "genotype"), (0.002, "complete", "genotype"),
                       (0.005, "complete", "genotype"), (0.01, "complete", "genotype"),

@@ -1,13 +1,4 @@
-"""Assign every IncP-1 plasmid to an ecological compartment.
-
-Evidence, in order of priority:
-  0. laboratory strains and lab stocks are flagged and excluded (they have no ecology);
-  1. the GenBank source qualifiers of the record itself (isolation_source, host, note),
-     which are far more complete than the BioSample attributes for older environmental records;
-  2. the eukaryotic host PLSDB inferred for the sample (ECOSYSTEM_taxid) plus the NCBI taxonomy
-     division of that host (data/ref/host_taxid_division.tsv);
-  3. a keyword search over PLSDB ecosystem tags and the BioSample attributes from NCBI.
-
+"""
 Compartments
   wastewater   : sewage, WWTP influent/effluent, activated sludge, anaerobic digesters, drainage
   agricultural : soil, manure, slurry, compost, farm animals, crops, plant surfaces, retail meat

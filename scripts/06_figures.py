@@ -1,5 +1,4 @@
-"""Publication figures for the IncP-1 corridor analysis.
-
+"""
 Fig1  the dataset: compartments, host genera, backbone tree with compartment ring
 Fig2  corridors: lineage composition, compartment co-occurrence network, bridge scores vs null
 Fig3  evidence per corridor: close-pair distances, host-genus jumps, timing, AMR cargo
@@ -125,8 +124,6 @@ ax.set_title("D   Host genus by compartment", loc="left", fontweight="bold")
 save(fig, "Fig1_dataset_phylogeny")
 
 # ============ FIGURE 1b: the same tree collapsed to backbone genotypes ============
-# One tip per backbone genotype (plasmids whose backbones differ by <= 0.005 subst./site),
-# so the dense clusters of near-identical plasmids no longer collapse into a single line.
 gt = Phylo.read("data/backbone_tree.treefile", "newick")
 gt.ladderize()
 order = [t.name for t in gt.get_terminals()]

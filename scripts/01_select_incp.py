@@ -1,6 +1,4 @@
-"""Select IncP-1 plasmids from PLSDB 2024_05_31_v2.
-IncP-1 = PlasmidFinder 'IncP1' hit OR MOB-suite replicon type 'IncP' (MOB-typer IncP = IncP-1 rep (trfA) family).
-Output: data/incp1_accessions.txt, data/incp1_meta_raw.tsv"""
+
 import pandas as pd, re
 R = "data/raw/plsdb/"
 pf = pd.read_csv(R + "plasmidfinder.csv")
